@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KONE Smart Elevator - AI Experience</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="startScreen" class="start-screen">
+        <div class="start-content">
+            <div class="logo-container">
+                <div class="logo-letter">K</div>
+                <div class="logo-letter">O</div>
+                <div class="logo-letter">N</div>
+                <div class="logo-letter">E</div>
+            </div>
+            <h1 class="title">Smart Elevator Experience</h1>
+            <p class="subtitle">AI-Powered • Emotion-Aware • Interactive Journey</p>
+            <button onclick="startExperience()" class="start-button">
+                🚀 Start Experience
+            </button>
+            <div class="features-text">
+                <p>✨ Powered by AI • 🎭 Emotion Detection • 🎵 Interactive Features</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="header-logo">
+                    <div class="logo-letter-small">K</div>
+                    <div class="logo-letter-small">O</div>
+                    <div class="logo-letter-small">N</div>
+                    <div class="logo-letter-small">E</div>
+                </div>
+                <div class="header-info">
+                    <h2>Smart Elevator AI</h2>
+                    <p>Emotion-Aware Assistant</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div id="aiStatus" class="status-badge ai-standby">
+                    ⚪ AI Standby
+                </div>
+                <div class="status-badge floor-badge">
+                    Floor: <span id="headerFloorDisplay">1</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="container">
+            <div class="elevator-section">
+                <!-- Elevator Visualization -->
+                <div class="elevator-card" id="elevatorCard">
+                    <div class="elevator-container">
+                        <!-- Ambient Lighting -->
+                        <div class="ambient-light" id="ambientLight"></div>
+
+                        <!-- Elevator Interior -->
+                        <div class="elevator-interior">
+                            <!-- Left Door -->
+                            <div class="door door-left" id="doorLeft">
+                                <div class="door-handle"></div>
+                            </div>
+
+                            <!-- Right Door -->
+                            <div class="door door-right" id="doorRight">
+                                <div class="door-handle"></div>
+                            </div>
+
+                            <!-- Door Open View -->
+                            <div class="door-open-view hidden" id="doorOpenView">
+                                <div class="door-open-content">
+                                    <div class="door-icon">🚪</div>
+                                    <p class="door-text">Doors Open</p>
+                                    <button onclick="closeDoors()" class="close-door-button" id="closeDoorBtn">
+                                        Close Doors & Start
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Person Silhouette -->
+                            <div class="person-container hidden" id="personContainer">
+                                <div class="person-body"></div>
+                                <div class="person-head">
+                                    <span class="emotion-emoji" id="emotionEmoji">😐</span>
+                                </div>
+                                <div class="emotion-badge">
+                                    Emotion: <span id="emotionText">NEUTRAL</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floor Indicator -->
+                        <div class="floor-indicator">
+                            <div class="floor-number" id="floorNumber">1</div>
+                            <div class="movement-indicator hidden" id="movementIndicator">
+                                ⬆️ GOING UP
+                            </div>
+                        </div>
+
+                        <!-- Music Visualizer -->
+                        <div class="music-visualizer hidden" id="musicVisualizer">
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                        </div>
+
+                        <!-- AI Speaking Indicator -->
+                        <div class="ai-speaking hidden" id="aiSpeaking">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                            <div class="speaking-dots">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floor Selection Panel -->
+                    <div class="floor-panel hidden" id="floorPanel">
+                        <h3 class="panel-title">🎯 Select Your Floor</h3>
+                        <div class="floor-buttons" id="floorButtons">
+                            <!-- Floor buttons will be generated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Features -->
+                <div class="features-card hidden" id="featuresCard">
+                    <h3 class="features-title">✨ Quick Features</h3>
+                    <div class="feature-grid">
+                        <button onclick="toggleMusic()" class="feature-btn music-btn" id="musicBtn">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18V5l12-2v13"></path>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <circle cx="18" cy="16" r="3"></circle>
+                            </svg>
+                            <p>Play Music</p>
+                        </button>
+                        <button onclick="tellJoke()" class="feature-btn joke-btn">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                            </svg>
+                            <p>Tell Joke</p>
+                        </button>
+                        <button onclick="emergency()" class="feature-btn emergency-btn">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <p>Emergency</p>
+                        </button>
+                        <button onclick="comfortMode()" class="feature-btn comfort-btn">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                            <p>Comfort Mode</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-section">
+                <div class="chat-card">
+                    <div class="chat-header">
+                        <div class="chat-avatar">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>KONE AI Assistant</h3>
+                            <p>Always here for you</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be added here -->
+                    </div>
+
+                    <div class="chat-input-container">
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="userInput" 
+                                placeholder="Type your message..."
+                                onkeypress="handleKeyPress(event)"
+                                disabled
+                            >
+                            <button onclick="sendMessage()" id="sendBtn" disabled>Send</button>
+                        </div>
+                        <div class="voice-controls">
+                            <button class="voice-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                                </svg>
+                                Voice
+                            </button>
+                            <button class="voice-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                    <circle cx="12" cy="13" r="4"></circle>
+                                </svg>
+                                Cam
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
